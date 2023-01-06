@@ -7,12 +7,13 @@ Hex colour code and RGB (0~255) colour code are included in this library as well
 # Functions
 ## Number Conversion
 ### `BinToDec`
-### DecToBin
-### HexToDec
-### DecToHex
-### NumToBin
-### NumToDec
-### NumToHex
+#### Convert a binary number string to decimal number
+### `DecToBin`
+### `HexToDec`
+### `DecToHex`
+### `NumToBin`
+### `NumToDec`
+### `NumToHex`
 ## Hex & RGB Conversion
-### HexToRGB
-### RGBToHex
+### `HexToRGB`
+### `RGBToHex`
