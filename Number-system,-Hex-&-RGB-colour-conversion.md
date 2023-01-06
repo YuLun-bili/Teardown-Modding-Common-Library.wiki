@@ -6,3 +6,4 @@ Hex colour code and RGB (0~255) colour code are included in this library as well
 *: Lua 5.1 does have function `tonumber()` which can support converting any number string from base2 to base36 into base10
 # Functions
 ## BinToDec
+### ?
