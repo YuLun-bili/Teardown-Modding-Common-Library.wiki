@@ -144,3 +144,37 @@ index: [number] assigned index of this pack in registry
 ```
 desc: [string] description of this pack
 ```
+
+## `Activatemaster`
+**Activate master, this would automatically set all packs' status to false**
+* Arguments:
+```
+registry: [string] desired main parent registry node for packs, all related pack data would appear under this node
+```
+* Return:
+```
+none
+```
+
+## `Activatepack`
+**Activate a pack with given index in registry, this would automatically set master status to false**
+* Arguments:
+```
+registry: [string] desired main parent registry node for packs, all related pack data would appear under this node
+index: [number] assigned index of this pack in registry
+```
+* Return:
+```
+none
+```
+
+## `PackQuitAll`
+**Set master and all packs' status to inactivated**
+* Arguments:
+```
+registry: [string] desired main parent registry node for packs, all related pack data would appear under this node
+```
+* Return:
+```
+none
+```
