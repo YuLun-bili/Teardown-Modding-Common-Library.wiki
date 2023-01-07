@@ -73,3 +73,137 @@ opt_alpha: [number](optional) alpha of the line
 ```
 none
 ```
+
+## Draw Functions
+### `DrawAxis`
+**Draw an axis at a given transform, red for X, green for Y, blue for Z**
+* Arguments:
+```
+trans: [table (transform)] transform of where the axis should be drawn at
+opt_size: [number](optional) size of axis in metres, default 1
+```
+* Return:
+```
+none
+```
+* Example:
+```lua
+local bodyTrans = GetBodyTransform(body)
+DrawAxis(bodyTrans, 0.5) -- draw axis with size of 0.5 at transform of body
+```
+
+### `DrawHexLine`
+**Vanilla function `DrawLine` with Hex colour code support**
+* Arguments:
+```
+pos0: [table (vector)] starting point of line
+pos1: [table (vector)] end point of line
+hexColor: [string] hex colour code for the line
+opt_alpha: [number](optional) alpha of the line
+```
+* Return:
+```
+none
+```
+
+### `DrawRGBLine`
+**Vanilla function `DrawLine` with RGB (0~255) colour code support**
+* Arguments:
+```
+pos0: [table (vector)] starting point of line
+pos1: [table (vector)] end point of line
+RGBcolor: [table] table containing r, g, b channel values, indexed numerically from 1 to 3
+opt_alpha: [number](optional) alpha of the line
+```
+* Return:
+```
+none
+```
+
+### `DrawShapeHexOutline`
+**Vanilla function `DrawShapeOutline` with Hex colour code support**
+* Arguments:
+```
+handle: [number] handle of a shape
+hexColor: [string] hex colour code for outline
+opt_alpha: [number](optional) alpha of outline
+```
+* Return:
+```
+none
+```
+
+### `DrawShapeRGBOutline`
+**Vanilla function `DrawShapeOutline` with RGB (0~255) colour code support**
+* Arguments:
+```
+handle: [number] handle of a shape
+RGBcolor: [table] table containing r, g, b channel values, indexed numerically from 1 to 3
+opt_alpha: [number](optional) alpha of outline
+```
+* Return:
+```
+none
+```
+
+### `DrawBodyHexOutline`
+**Vanilla function `DrawBodyOutline` with Hex colour code support**
+* Arguments:
+```
+handle: [number] handle of a body
+hexColor: [string] hex colour code for outline
+opt_alpha: [number](optional) alpha of outline
+```
+* Return:
+```
+none
+```
+
+### `DrawBodyRGBOutline`
+**Vanilla function `DrawBodyOutline` with RGB (0~255) colour code support**
+* Arguments:
+```
+handle: [number] handle of a body
+RGBcolor: [table] table containing r, g, b channel values, indexed numerically from 1 to 3
+opt_alpha: [number](optional) alpha of outline
+```
+* Return:
+```
+none
+```
+
+### `DrawHexSprite`
+**Vanilla function `DrawSprite` with Hex colour code support**
+* Arguments:
+```
+handle: [number] handle of a sprite
+trans: [table (transform)] transform of the sprite in world space
+width: [number] width of sprite in metres
+height: [number] height of sprite in metres
+hexColor: [string] hex colour code for the sprite
+opt_alpha: [number](optional) alpha of the sprite
+opt_depthTest: [boolean](optional) whether or not enable depth test, default false
+opt_additve: [boolean](optional) whether or not additive blending, default false
+```
+* Return:
+```
+none
+```
+
+### `DrawRGBSprite`
+**Vanilla function `DrawSprite` with RGB (0~255) colour code support**
+* Arguments:
+```
+handle: [number] handle of a sprite
+trans: [table (transform)] transform of the sprite in world space
+width: [number] width of sprite in metres
+height: [number] height of sprite in metres
+RGBcolor: [table] table containing r, g, b channel values, indexed numerically from 1 to 3
+opt_alpha: [number](optional) alpha of the sprite
+opt_depthTest: [boolean](optional) whether or not enable depth test, default false
+opt_additve: [boolean](optional) whether or not additive blending, default false
+```
+* Return:
+```
+none
+```
