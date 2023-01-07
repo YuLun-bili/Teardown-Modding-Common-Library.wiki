@@ -192,3 +192,105 @@ opt_alpha: [number](optional) alpha value, default 1
 ```
 none
 ```
+
+# Modules
+Modules are group of ui functions with some extra logic and/or layout that is ready to use in any scripts.
+
+## `UiToggleTextButton`
+**A button that toggles a variable and display texts corresponding to variable value**
+
+A simple example is "On-Off Button". Toggles a variable and display "On" when `true` and "Off` when `false`.
+* Arguments:
+```
+condition: [boolean] variable for determine button status
+textList: [table] table containing texts would displayed at different status, indexed numerically from 1 to 2, 1 for true
+width: [number] width of button
+height: [number] height of button
+```
+* Return
+```
+press: [boolean] whether this button is being pressed
+condition: [boolean] toggled input condition if pressed, or remains same
+```
+* Example
+```lua
+function init()
+  ...
+  cond = false -- a condition variable
+  texts = {"On", "Off"} -- "On" when cond is true, otherwise "Off"
+  ...
+end
+
+function draw()
+  ...
+  local pressed = false
+  pressed, cond = UiToggleTextButton(cond, texts, 200, 30) -- toggle cond when pressed, also change text correspondingly
+  ...
+end
+```
+
+## `UiCycleTextButton`
+**A button that increases a variable value by 1 every time it got pressed. When increased to max, value would drop back to 1. Texts would display correspondingly**
+
+A simple application is a mode selection button, will cover this in Example
+* Arguments:
+```
+cycle: [number] current status value, this value should be a positive integer
+textList: [table] table containing texts would displayed at different status, indexed numerically from 1 to n, n is the max value for cycle
+width: [number] width of button
+height: [number] height of button
+opt_decrease: [boolean] if true, would decrease by 1 when pressed, default false
+```
+* Return:
+```
+press: [boolean] whether this button is being pressed
+cycle: [number] changed status value if pressed, or remains same
+```
+* Example: (increase)
+```lua
+function init()
+  ...
+  settingMode = 1 -- initial status
+  modeText = {"default", "inverted", "enhanced", "disabled"} -- since we have 4 numerically indexed fields, max value is 4
+  ...
+end
+
+function draw()
+  ...
+  local pressed = false
+  pressed, settingMode = UiCycleTextButton(settingMode, modeText, 220, 28)
+  -- The button would display "default" after initialized
+  -- when player clicks on it, it would increase settingMode by 1 each time, text would change accordingly
+  -- if player press again when settingMode is 4, theoretically it should be 5, but 5 > 4 so it goes back to 1 (min) instead and repeat the cycle
+  -- settingMode (present) : settingMode (next)
+  -- 1 : 2
+  -- 2 : 3
+  -- 3 : 4
+  -- 4 : 1
+  ...
+end
+```
+* Example: (decrease)
+```lua
+function init()
+  ...
+  settingMode = 4 -- initial status
+  modeText = {"default", "inverted", "enhanced", "disabled"} -- since we have 4 numerically indexed fields, max value is 4
+  ...
+end
+
+function draw()
+  ...
+  local pressed = false
+  pressed, settingMode = UiCycleTextButton(settingMode, modeText, 220, 28, true)
+  -- The button would display "disabled" after initialized
+  -- since 5th argument is false, when player clicks on it, it would decrease settingMode by 1 each time, text would change accordingly
+  -- if player press again when settingMode is 1, theoretically it should be 0, but 0 < 1 so it goes back to 4 (max) instead and repeat the cycle
+  -- settingMode (present) : settingMode (next)
+  -- 4 : 3
+  -- 3 : 2
+  -- 2 : 1
+  -- 1 : 4
+  ...
+end
+```
