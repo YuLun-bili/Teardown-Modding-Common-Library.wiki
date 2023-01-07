@@ -39,7 +39,7 @@ This section only discuss the case when master mod is enabled
 * Activated pack can choose to terminate directly, or activate master and terminate
 
 # Functions
-### `ImportPacks`
+## `ImportPacks`
 **Import packs according to given target file name and category**
 * Arguments:
 ```
@@ -84,7 +84,7 @@ function init() -- import process is suggested to be done in init()
 end
 ```
 
-### `InitPackRegistry`
+## `InitPackRegistry`
 **Initiallize each pack's registry node and status, this function MUST be called in pack script**
 * Arguments:
 ```
