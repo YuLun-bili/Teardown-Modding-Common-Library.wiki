@@ -294,3 +294,9 @@ function draw()
   ...
 end
 ```
+
+## `UiDrawSelectTab`
+_TODO_
+
+## `UiHexDrawSlider`
+_TODO_
