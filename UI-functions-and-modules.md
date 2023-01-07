@@ -296,12 +296,12 @@ end
 ```
 
 ## `UiDrawSelectTab`
-**A hirizontally arranged select tab which can clearly display available options and current selected tab**
+**A horizontally arranged select tab which can clearly display available options and current selected tab**
 * Arguments:
 ```
 list: [table] table containing title of tabs, indexed numerically from 1 to n, n is total number of tabs
 selectVal: [number] current selected tab index
-width: [number] width of enitre selection tabs, each tab would be width/n
+width: [number] width of entire selection tabs, each tab would be width/n
 height: [number] height of entire selection tabs, each tab would be same as this height
 font: [string](optional) path to title font, default: "bold.ttf"
 size: [number](optional) title text size, default: 75% height
@@ -326,7 +326,7 @@ end
 function draw()
   ...
   selectedTab = UiDrawSelectTab(optionTabs, selectedTab, 1880, 50)
-  -- this would draw a selection tab with total length of 1880 and height of 50, 4 evenly devided tabs
+  -- this would draw a selection tab with total length of 1880 and height of 50, 4 evenly divided tabs
   ...
 end
 ```
@@ -339,7 +339,7 @@ picPath0: [string] path to slider picture
 picPath1: [string] path to background picture
 value: [number] slider current value
 min: [number] slider minimum value
-max: [number] slider maximun value
+max: [number] slider maximum value
 opt_gap: [number](optional) gap between slider frame and background frame, default 0 (no gap)
 opt_direction: [string](optional) direction of slider, "x" for horizontal and "y" for vertical, default "x"
 Hex0: [string](optional) hex colour code for background, default "404040"
