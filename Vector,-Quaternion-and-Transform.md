@@ -21,9 +21,37 @@ local vecY = VecAlignXZ(vecX, vexZ) -- vecY is perpendicular to vecX and vecZ
 ```
 
 ## `TransformToLocalQuat`
-**Transform a quaternion into local space out of the parent transform. This is the opposite of `TransformToParentQuat()`**
+**Transform a quaternion into local space of the parent transform. This is the opposite of `TransformToParentQuat()`**
 * Arguments:
 ```
 trans: [table (transform)] parent transform
 quat: [table (quaternion)] quaternion
+```
+* Return:
+```
+locQuat: [table (quaternion)] quaternion in local space
+```
+* Example:
+```lua
+local quatWorld = QuatEuler(25, 70, 0)
+local trans = GetBodyTransform(body)
+local quatBody = TransformToLocalQuat(trans, quatWorld)
+```
+
+## `TransformToParentQuat`
+**Transform a quaternion out of local space of the parent transform. This is the opposite of `TransformToLocalQuat()`**
+* Arguments:
+```
+trans: [table (transform)] parent transform
+quat: [table (quaternion)] quaternion
+```
+* Return:
+```
+locQuat: [table (quaternion)] quaternion in world space
+```
+* Example:
+```lua
+local quatBody = QuatEuler(25, 70, 0)
+local trans = GetBodyTransform(body)
+local quatWorld = TransformToParentQuat(trans, quatBody)
 ```
