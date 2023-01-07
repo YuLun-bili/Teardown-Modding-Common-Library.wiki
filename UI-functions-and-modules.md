@@ -296,7 +296,70 @@ end
 ```
 
 ## `UiDrawSelectTab`
-_TODO_
+**A hirizontally arranged select tab which can clearly display available options and current selected tab**
+* Arguments:
+```
+list: [table] table containing title of tabs, indexed numerically from 1 to n, n is total number of tabs
+selectVal: [number] current selected tab index
+width: [number] width of enitre selection tabs, each tab would be width/n
+height: [number] height of entire selection tabs, each tab would be same as this height
+font: [string](optional) path to title font, default: "bold.ttf"
+size: [number](optional) title text size, default: 75% height
+Hex0: [string](optional) hex colour code for none selected tab titles and tab outlines, default "ffffff"
+Hex1: [string](optional) hex colour code for mouse hovered tabs, default "bbffbb"
+Hex2: [string](optional) hex colour code for pressed tabs, default "909090"
+Hex3: [string](optional) hex colour code for selected tab title, default "85ff85"
+```
+* Return:
+```
+selectVal: [number] newly selected tab index, or current tab index
+```
+* Example:
+```lua
+function init()
+  ...
+  optionTabs = {"main", "key binding", "settings", "help & info"}
+  selectedTab = 1 -- initial selected tab
+  ...
+end
+
+function draw()
+  ...
+  selectedTab = UiDrawSelectTab(optionTabs, selectedTab, 1880, 50)
+  -- this would draw a selection tab with total length of 1880 and height of 50, 4 evenly devided tabs
+  ...
+end
+```
 
 ## `UiHexDrawSlider`
-_TODO_
+**Draw a slider with background. The slider is automatically aligned to left (or top for vertical) therefore no need to calculate how far you should move it**
+* Arguments:
+```
+picPath0: [string] path to slider picture
+picPath1: [string] path to background picture
+value: [number] slider current value
+min: [number] slider minimum value
+max: [number] slider maximun value
+opt_gap: [number](optional) gap between slider frame and background frame, default 0 (no gap)
+opt_direction: [string](optional) direction of slider, "x" for horizontal and "y" for vertical, default "x"
+Hex0: [string](optional) hex colour code for background, default "404040"
+Hex1: [string](optional) hex colour code for slider, default "ffffff"
+```
+* Return:
+```
+value: [number] new slider value, or remains same if no operation
+done: [boolean] only true when user releases slider, otherwise false
+```
+* Example:
+```lua
+-- this piece of code is from ChatMP mod, with some changes to make it a proper example for this wiki
+-- https://steamcommunity.com/sharedfiles/filedetails/?id=2906876609
+
+local dotPic = "ui/common/box-solid-4.png"
+local backPic = "ui/common/box-solid-4.png"
+local newSetting, done = UiHexDrawSlider(dotPic, backPic, settingVal, 0, 400, 2)
+if done then
+  SetInt("savegame.mod.value", settingVal)
+  -- value in savegame don't require constantly update while user is adjusting, so only update once finished
+end
+```
