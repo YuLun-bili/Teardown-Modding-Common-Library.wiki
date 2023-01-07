@@ -35,5 +35,7 @@ This section only discuss the case when master mod is enabled
 ## Interaction
 * Master activated by external conditions (e.g. player clicks on button)
 * Master activate a selected pack and inactive itself (selection logic is customizable)
-* Activated pack starts to execute (customizable execution logic)
-* Pack can choose to terminate directly, or activate master and terminate
+* Activated pack can choose to terminate directly, or activate master and terminate
+
+# Functions
+### `ImportPacks`
