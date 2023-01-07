@@ -1,0 +1,2 @@
+# Overview
+This section of library introduces Hex and RGB (0~255) support to vanilla game's draw and debug functions. This section also introduce several new functions to help with debugging (such as `DrawAxis`)
