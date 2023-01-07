@@ -199,7 +199,7 @@ Modules are group of ui functions with some extra logic and/or layout that is re
 ## `UiToggleTextButton`
 **A button that toggles a variable and display texts corresponding to variable value**
 
-A simple example is "On-Off Button". Toggles a variable and display "On" when `true` and "Off` when `false`.
+A simple example is "On-Off Button". Toggles a variable and display "On" when `true` and "Off" when `false`.
 * Arguments:
 ```
 condition: [boolean] variable for determine button status
