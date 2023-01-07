@@ -1,7 +1,7 @@
 _Wiki last update @ Jan 06 2023_
 # Overview
 This library is divided into following sections:
-1. Number system, Hex & RGB colour conversion
+1. [Number system, Hex & RGB colour conversion](/YuLun-bili/Teardown-Modding-Common-Library/wiki/Number-system,-Hex-&-RGB-colour-conversion)
 2. Pack Operation
 3. Vector, Quaternion and Transform
 4. Game entity related functions
