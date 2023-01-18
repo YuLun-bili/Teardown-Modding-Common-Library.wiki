@@ -5,11 +5,9 @@ Hex colour code and RGB (0~255) colour code are included in this library as well
 
 *: Lua 5.1 does have function `tonumber()` which can support converting any number string from base2 to base36 into base10
 ***
-# Functions
+# Functions (Number Conversion)
 
-## Number Conversion
-
-### `BinToDec`
+## `BinToDec`
 **Convert a binary number string to decimal number, this function is equivalent to Lua function `tonumber()`**
 * Arguments:
 ```
@@ -24,7 +22,8 @@ decNum: [number] decimal number
 local valueBin = "1001" -- 0b1001
 local value = BinToDec(valueBin) -- value now is 9
 ```
-### `DecToBin`
+
+## `DecToBin`
 **Convert a decimal number or number string to binary number string**
 * Argument:
 ```
@@ -39,7 +38,8 @@ binNum: [string] binary number string, without any prefix (such as '0b')
 local valueDec = 24
 local value = DecToBin(valueDec) -- value now is "11000"
 ```
-### `HexToDec`
+
+## `HexToDec`
 **Convert a hexadecimal number string to decimal number, this function is equivalent to Lua function `tonumber()`**
 * Arguments:
 ```
@@ -54,7 +54,8 @@ decNum: [number] decimal number
 local valueHex = "a8" -- 0xa8
 local value = HexToDec(valueHex) -- value now is 168
 ```
-### `DecToHex`
+
+## `DecToHex`
 **Convert a decimal number or number string to hexadecimal number string**
 * Arguments:
 ```
@@ -69,26 +70,30 @@ hexNum: [string] hexadecimal number string, without any prefix (such as '0x')
 local valueDec = 255
 local value = DecToHex(valueDec) -- value now is "ff"
 ```
-### `NumToBin`
-**Convert a number string with any base from 2 to 36 to binary number table, numerically indexed from least significant (1) to most significant (n+1)**
+
+## `NumToBin`
+**Convert a number string with any base from 2 to 36 to binary number table, numerically indexed from least significant (1) to most significant (n+1), or binary number string, from most significant to least significant, no prefix**
 * Arguments:
 ```
 numStr: [string] number string, without any prefix (such as '0b', '0x', etc.)
 base: [number] base of the number string
+opt_returnStr: [boolean](optional) return string rather than table, default false (return table)
 ```
 * Return:
 ```
+opt_returnStr (false/nil):
 digitTable: [table] binary number table, numerically indexed from least significant (1) to most significant (n+1)
+opt_returnStr (true):
+digitStr: [string] binary number string, from most significant to least significant
 ```
 * Example:
 ```lua
 local value = "14" -- 14 in base 8
 local binTable = NumToBin(value, 8) -- {0, 0, 1, 1}
-local binStr = string.reverse(table.concat(binTable)) -- "1100"
+local binStr = NumToBin(value, 8, true) -- "1100"
 ```
-* Note
-  1. This function may add a third argument to directly return a string
-### `NumToDec`
+
+## `NumToDec`
 **Convert a number string with any base from 2 to 36 to decimal number, this function is equivalent to Lua function `tonumber()`**
 * Arguments:
 ```
@@ -104,27 +109,34 @@ decNum: [number] decimal number
 local value = "14" -- 14 in base 8
 local valueDec = NumToDec(value, 8) -- valueDec now is 12
 ```
-### `NumToHex`
-**Convert a number string with any base from 2 to 36 to hexadecimal number table, numerically indexed from least significant (1) to most significant (n+1). Values for each digit are in decimal (0\~15) rather than hexadecimal (0\~f)**
+
+## `NumToHex`
+**Convert a number string with any base from 2 to 36 to hexadecimal number table, numerically indexed from least significant (1) to most significant (n+1), or hexadecimal number string, from most significant to least significant, no prefix**
 * Arguments:
 ```
 numStr: [string] number string, without any prefix (such as '0b', '0x', etc.)
 base: [number] base of the number string
+opt_hexTable: [boolean](optional) return number table in hexadecimal format (0~f), default false (0~15)
+opt_returnStr: [boolean](optional) return string rather than table, default false (return table)
 ```
 * Return:
 ```
-digitTable: [table] hexadecimal number table, numerically indexed from least significant (1) to most significant (n+1), values for each digit are in decimal (0~15) rather than hexadecimal (0~f)
+opt_returnStr (false/nil):
+digitTable: [table] hexadecimal number table, numerically indexed from least significant (1) to most significant (n+1). When opt_hexTable is true, values for each digit are in decimal (0~15), otherwise in hexadecimal (0~f)
+opt_returnStr (true):
+digitStr: [string] hexadecimal number string, from most significant to least significant
 ```
 * Example:
 ```lua
-local value = "255" -- 255 in base 10
-local hexTable = NumToHex(value, 10) -- {15, 15}
+local value = "478" -- 478 in base 10
+local hexTableA = NumToHex(value, 10) -- {14, 13, 1}
+local hexTableB = NumToHex(value, 10, true) -- {e, d, 1}
+local hexStr = NumToHex(value, 10, nil, true) -- 1de
 ```
-* Note
-  1. This function would be refactored
-## Hex & RGB Conversion
 
-### `HexToRGB`
+## Functions (Hex & RGB Conversion)
+
+## `HexToRGB`
 **Convert a Hex colour code to RGB colour channels**
 * Argument:
 ```
@@ -141,7 +153,8 @@ b: [number] B channel value
 ```lua
 local r, g, b = HexToRGB("39c5bb") -- 57, 197, 187
 ```
-### `RGBToHex`
+
+## `RGBToHex`
 **Convert a RGB colour table to Hex colour code**
 * Argument:
 ```
