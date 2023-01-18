@@ -1,9 +1,9 @@
 # Overview
 This section of library introduces Hex and RGB (0~255) support to vanilla game's draw and debug functions. This section also introduce several new functions to help with debugging (such as `DrawAxis`)
 
-# Functions
-## Debug Functions
-### `DebugAxis`
+# Functions (Debug Functions)
+
+## `DebugAxis`
 **Draw a debug axis at a given transform, red for X, green for Y, blue for Z**
 * Arguments:
 ```
@@ -20,7 +20,7 @@ local bodyTrans = GetBodyTransform(body)
 DebugAxis(bodyTrans, 0.5) -- draw debug axis with size of 0.5 at transform of body
 ```
 
-### `DebugHexLine`
+## `DebugHexLine`
 **Vanilla function `DebugLine` with Hex colour code support**
 * Arguments:
 ```
@@ -34,7 +34,7 @@ opt_alpha: [number](optional) alpha of the line
 none
 ```
 
-### `DebugRGBLine`
+## `DebugRGBLine`
 **Vanilla function `DebugLine` with RGB (0~255) colour code support**
 * Arguments:
 ```
@@ -48,7 +48,7 @@ opt_alpha: [number](optional) alpha of the line
 none
 ```
 
-### `DebugHexCross`
+## `DebugHexCross`
 **Vanilla function `DebugCross` with Hex colour code support**
 * Arguments:
 ```
@@ -61,7 +61,7 @@ opt_alpha: [number](optional) alpha of the line
 none
 ```
 
-### `DebugRGBCross`
+## `DebugRGBCross`
 **Vanilla function `DebugCross` with RGB (0~255) colour code support**
 * Arguments:
 ```
@@ -74,8 +74,8 @@ opt_alpha: [number](optional) alpha of the line
 none
 ```
 
-## Draw Functions
-### `DrawAxis`
+# Functions (Draw Functions)
+## `DrawAxis`
 **Draw an axis at a given transform, red for X, green for Y, blue for Z**
 * Arguments:
 ```
@@ -92,7 +92,7 @@ local bodyTrans = GetBodyTransform(body)
 DrawAxis(bodyTrans, 0.5) -- draw axis with size of 0.5 at transform of body
 ```
 
-### `DrawHexLine`
+## `DrawHexLine`
 **Vanilla function `DrawLine` with Hex colour code support**
 * Arguments:
 ```
@@ -106,7 +106,7 @@ opt_alpha: [number](optional) alpha of the line
 none
 ```
 
-### `DrawRGBLine`
+## `DrawRGBLine`
 **Vanilla function `DrawLine` with RGB (0~255) colour code support**
 * Arguments:
 ```
@@ -120,7 +120,7 @@ opt_alpha: [number](optional) alpha of the line
 none
 ```
 
-### `DrawShapeHexOutline`
+## `DrawShapeHexOutline`
 **Vanilla function `DrawShapeOutline` with Hex colour code support**
 * Arguments:
 ```
@@ -133,7 +133,7 @@ opt_alpha: [number](optional) alpha of outline
 none
 ```
 
-### `DrawShapeRGBOutline`
+## `DrawShapeRGBOutline`
 **Vanilla function `DrawShapeOutline` with RGB (0~255) colour code support**
 * Arguments:
 ```
@@ -146,7 +146,7 @@ opt_alpha: [number](optional) alpha of outline
 none
 ```
 
-### `DrawBodyHexOutline`
+## `DrawBodyHexOutline`
 **Vanilla function `DrawBodyOutline` with Hex colour code support**
 * Arguments:
 ```
@@ -159,7 +159,7 @@ opt_alpha: [number](optional) alpha of outline
 none
 ```
 
-### `DrawBodyRGBOutline`
+## `DrawBodyRGBOutline`
 **Vanilla function `DrawBodyOutline` with RGB (0~255) colour code support**
 * Arguments:
 ```
@@ -172,7 +172,7 @@ opt_alpha: [number](optional) alpha of outline
 none
 ```
 
-### `DrawHexSprite`
+## `DrawHexSprite`
 **Vanilla function `DrawSprite` with Hex colour code support**
 * Arguments:
 ```
@@ -190,7 +190,7 @@ opt_additve: [boolean](optional) whether or not additive blending, default false
 none
 ```
 
-### `DrawRGBSprite`
+## `DrawRGBSprite`
 **Vanilla function `DrawSprite` with RGB (0~255) colour code support**
 * Arguments:
 ```
