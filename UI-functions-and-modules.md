@@ -193,6 +193,27 @@ opt_alpha: [number](optional) alpha value, default 1
 none
 ```
 
+## `UiScaleShear`
+**Apply shear transform to all UI elements after this function call until current state is poped by `UiPop`. ⚠️Notice: This function is not accurate and shear factor is NOT linear, only two anchor values are: 0 (no shear), 1 (shear angle at 45 degrees)**
+
+This function is named as `UiScaleShear` for future compatibility in case when Teardown devs decided to add vanilla shear function (such as `UiShear`)
+* Arguments:
+```
+direction: [string] direction of shearing, should be "x", "y", "-x", or "-y"
+factor: [number] shear factor, should be non-negative.
+⚠️Notice: factor is NOT linear, only two anchor values are: 0 (no shear), 1 (shear angle at 45 degrees)
+```
+* Return:
+```
+none
+```
+* Example:
+```lua
+UiScaleShear("x", 1)
+UiFont("regular.ttf", 36)
+UiText("sheared text")
+```
+
 # Modules
 Modules are group of ui functions with some extra logic and/or layout that is ready to use in any scripts.
 
