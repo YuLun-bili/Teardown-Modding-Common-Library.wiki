@@ -134,7 +134,7 @@ local hexTableB = NumToHex(value, 10, true) -- {e, d, 1}
 local hexStr = NumToHex(value, 10, nil, true) -- 1de
 ```
 
-## Functions (Hex & RGB Conversion)
+# Functions (Hex & RGB Conversion)
 
 ## `HexToRGB`
 **Convert a Hex colour code to RGB colour channels**
