@@ -1,7 +1,7 @@
 # Overview
 Since game already provided lots of functions related to game entities, this section only added some that I think would be handy under some cases
 
-# Functions
+# Body Functions
 ## `GetBodyJoints`
 **Returns all joints connected to a body**
 * Arguments:
@@ -77,7 +77,7 @@ SetBodyCollisionFilter(bodyB, 8, 8)
 ```
 
 ## `GetBodyHeading`
-**Return current heading of a body**
+**Returns current heading of a body**
 * Arguments:
 ```
 handle: [number] handle of a body
@@ -92,14 +92,14 @@ heading: [table (vector)] heading of the direction in world space
 local body = FindBody("myBody")
 local heading = GetBodyHeading(body) -- heading of forward direction of body in world space 
 ```
-
+# Trigger Functions
 ## `GetTriggerRadius`
 **Returns radius of a spherical trigger, in metres**
 * Arguments:
 ```
 handle: [number] handle of a spherical trigger
 ```
-* Return
+* Return:
 ```
 radius: [number] radius of trigger
 ```
@@ -107,4 +107,81 @@ radius: [number] radius of trigger
 ```lua
 local trigger = FindTrigger("myTrigger")
 local triggerR = GetTriggerRadius(trigger) -- radius of trigger in metres
+```
+# Fire Functions
+## `LocateFire`
+**Returns an indexed table of *fire data*. *Fire data* is a table consists of a vector and a number (fire count). Vectors are locations of center of *cells* (AABB boxes) those have at least 1 fire inside. Fires have to be within a given range and each *cells'* size are under a given value.**
+
+
+**⚠️This function could never return exact locations of fires.**
+
+* Arguments:
+```
+center: [table (vector)] center of fire checking AABB box
+radius_pow: [number] radius of AABB box.*¹
+accuracy_pow: [number] radius of AABB cell.*²
+```
+⚠️Notice
+1. Radius is given as [`⌊log₂ r⌋`](https://en.wikipedia.org/wiki/List_of_mathematical_symbols_by_subject#Elementary_functions), where r is radius of inscribed sphere of AABB box in metres
+2. Radius is given as [`⌊log₂ r⌋`](https://en.wikipedia.org/wiki/List_of_mathematical_symbols_by_subject#Elementary_functions), where r is radius of inscribed sphere of each cell in metres
+* Return:
+```
+fireData: [table] indexed table containing fire data
+```
+Structure of *fire data* is as follow
+```lua
+fireData = {
+    {pos = {14, 5, 2}, count = 2},
+    {pos = {11, 45, 14}, count = 1},
+    {pos = {-3, 2, 33}, count = 3}
+}
+```
+* Example:
+```lua
+local fireList = LocateFire(Vec(0, 4, 0), 2, -1)
+-- locate fires within AABB box which center at (0, 4, 0) with radius of 2^2=4, each cell with radius 2^-1=0.5
+for i, fire in ipairs(fireList) do
+    if fire.count > 5 then
+        RemoveAabbFires(VecAdd(fire.pos, Vec(-0.5, -0.5, -0.5)), VecAdd(fire.pos, Vec(0.5, 0.5, 0.5)))
+    end
+end
+```
+# Vehicle Functions
+## `GetVehicleBodies`
+**Returns all bodies owned by a vehicle, including wheel bodies**
+* Arguments:
+```
+handle: [number] handle of a vehicle
+```
+* Return:
+```
+bodies: [table] indexed table of all bodies owned by this vehicle
+```
+* Example:
+```lua
+local vehi = FindVehicle("myVehicle", true)
+local vehiBody = GetVehicleBody(vehi)
+-- main body of vehicle vehi, this is a vanilla API function
+local vehiBodies = GetVehicleBodies(vehi)
+-- all bodies owned by vehicle vehi
+```
+## `GetVehicleWheelBodies`
+**Returns all wheel bodies of a vehicle**
+
+**⚠️This functions DOES NOT return wheel entities**
+* Arguments:
+```
+handle: [number] handle of a vehicle
+```
+* Return:
+```
+bodies: [table] indexed table of all wheel bodies owned by this vehicle
+```
+* Example:
+```lua
+local vehi = FindVehicle("myVehicle", true)
+local wheelBodies = GetVehicleWheelBodies(vehi)
+for i, wheel in ipairs(wheelBodies) do
+    DrawBodyOutline(wheel, 1) -- outline wheels
+end
 ```
