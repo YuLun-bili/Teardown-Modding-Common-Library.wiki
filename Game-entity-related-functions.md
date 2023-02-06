@@ -168,7 +168,7 @@ local vehiBodies = GetVehicleBodies(vehi)
 ## `GetVehicleWheelBodies`
 **Returns all wheel bodies of a vehicle**
 
-**⚠️This functions DOES NOT return wheel entities**
+**⚠️This function DOES NOT return wheel entities**
 * Arguments:
 ```
 handle: [number] handle of a vehicle
