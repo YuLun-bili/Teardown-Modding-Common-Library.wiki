@@ -1,6 +1,22 @@
 # Overview
 Since game already provided lots of functions related to game entities, this section only added some that I think would be handy under some cases
 
+# Shape Functions
+## `GetShapeCentre`
+**Returns geometric centre of a shape in world space**
+* Arguments:
+```
+handle: [number] handle of a shape
+```
+* Return:
+```
+centre: [table (vector)] vector of geometric centre of shape in world space
+```
+* Eample:
+```lua
+local shape = FindShape("shape")
+local centrePos = GetBodyHeading(shape) -- geometric centre of shape
+```
 # Body Functions
 ## `GetBodyJoints`
 **Returns all joints connected to a body**
@@ -91,6 +107,43 @@ heading: [table (vector)] heading of the direction in world space
 ```lua
 local body = FindBody("myBody")
 local heading = GetBodyHeading(body) -- heading of forward direction of body in world space 
+```
+
+## `GetBodyCentre`
+**Returns geometric centre of a body**
+* Arguments:
+```
+handle: [number] handle of a body
+```
+* Return:
+```
+centre: [table (vector)] vector of geometric centre of body
+```
+* Eample:
+```lua
+local body = FindBody("myBody")
+local centrePos = GetBodyHeading(body) -- geometric centre of body
+```
+
+## `IsBodyTouching`
+**Returns ture if two bodies have physical overlap otherwise false**
+* Arguments:
+```
+handle1: [number] handle of one body
+handle2: [number] handle of another body
+```
+* Return:
+```
+touching: [bool] whether or not bodies have physical overlap
+```
+* Eample:
+```lua
+local body1 = FindBody("myBody1")
+local body2 = FindBody("myBody2")
+if IsBodyTouching(body1, body2) then
+  ...
+  -- only executes when two bodies are touching
+end
 ```
 # Trigger Functions
 ## `GetTriggerRadius`
@@ -183,5 +236,25 @@ local vehi = FindVehicle("myVehicle", true)
 local wheelBodies = GetVehicleWheelBodies(vehi)
 for i, wheel in ipairs(wheelBodies) do
     DrawBodyOutline(wheel, 1) -- outline wheels
+end
+```
+## `GetVehicleWheelShapes`
+**Returns all wheel shapes of a vehicle**
+
+**⚠️This function DOES NOT return wheel entities**
+* Arguments:
+```
+handle: [number] handle of a vehicle
+```
+* Return:
+```
+bodies: [table] indexed table of all wheel shapes owned by this vehicle
+```
+* Example:
+```lua
+local vehi = FindVehicle("myVehicle", true)
+local wheelShapes = GetVehicleWheelBodies(vehi)
+for i, wheel in ipairs(wheelShapes) do
+    DrawShapeOutline(wheel, 1) -- outline wheel shapes
 end
 ```
