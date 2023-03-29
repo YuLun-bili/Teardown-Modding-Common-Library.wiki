@@ -74,6 +74,55 @@ opt_alpha: [number](optional) alpha of the line
 none
 ```
 
+## `DebugAabb`
+**Draw a debug aabb with given start and end points**
+* Arguments:
+```
+start: [table (vector)] staring point of aabb in world space
+end: [table (vector)] end point of aabb in world space
+opt_r: [number](optional) red channel value of aabb, range 0~1
+opt_g: [number](optional) green channel value of aabb, range 0~1
+opt_b: [number](optional) blue channel value of aabb, range 0~1
+opt_alpha: [number](optional) alpha channel value of aabb, range 0~1
+```
+* Return:
+```
+none
+```
+* Example:
+```lua
+local minPos, maxPos = GetBodyBounds(body)
+DebugAabb(minPos, maxPos, 1, 0.5, 0) -- draw debug aabb of body bound in orange ({255, 127.5, 0})
+```
+
+## `DebugHexAabb`
+**`DebugAabb` function with Hex colour code support**
+* Arguments:
+```
+start: [table (vector)] staring point of aabb in world space
+end: [table (vector)] end point of aabb in world space
+hexColor: [string] hex colour code for box
+opt_alpha: [number](optional) alpha channel value of aabb, range 0~1
+```
+* Return:
+```
+none
+```
+
+## `DebugRGBAabb`
+**`DebugAabb` function with RGB (0~255) colour code support**
+* Arguments:
+```
+start: [table (vector)] staring point of aabb in world space
+end: [table (vector)] end point of aabb in world space
+RGBcolor: [table] table containing r, g, b channel values, indexed numerically from 1 to 3
+opt_alpha: [number](optional) alpha channel value of aabb, range 0~1
+```
+* Return:
+```
+none
+```
+
 # Functions (Draw Functions)
 ## `DrawAxis`
 **Draw an axis at a given transform, red for X, green for Y, blue for Z**
@@ -202,6 +251,55 @@ RGBcolor: [table] table containing r, g, b channel values, indexed numerically f
 opt_alpha: [number](optional) alpha of the sprite
 opt_depthTest: [boolean](optional) whether or not enable depth test, default false
 opt_additve: [boolean](optional) whether or not additive blending, default false
+```
+* Return:
+```
+none
+```
+
+## `DrawAabb`
+**Draw an aabb with given start and end points**
+* Arguments:
+```
+start: [table (vector)] staring point of aabb in world space
+end: [table (vector)] end point of aabb in world space
+opt_r: [number](optional) red channel value of aabb, range 0~1
+opt_g: [number](optional) green channel value of aabb, range 0~1
+opt_b: [number](optional) blue channel value of aabb, range 0~1
+opt_alpha: [number](optional) alpha channel value of aabb, range 0~1
+```
+* Return:
+```
+none
+```
+* Example:
+```lua
+local minPos, maxPos = GetBodyBounds(body)
+DrawAabb(minPos, maxPos, 1, 0.5, 0) -- draw aabb of body bound in orange ({255, 127.5, 0})
+```
+
+## `DrawHexAabb`
+**`DrawAabb` function with Hex colour code support**
+* Arguments:
+```
+start: [table (vector)] staring point of aabb in world space
+end: [table (vector)] end point of aabb in world space
+hexColor: [string] hex colour code for box
+opt_alpha: [number](optional) alpha channel value of aabb, range 0~1
+```
+* Return:
+```
+none
+```
+
+## `DrawRGBAabb`
+**`DrawAabb` function with RGB (0~255) colour code support**
+* Arguments:
+```
+start: [table (vector)] staring point of aabb in world space
+end: [table (vector)] end point of aabb in world space
+RGBcolor: [table] table containing r, g, b channel values, indexed numerically from 1 to 3
+opt_alpha: [number](optional) alpha channel value of aabb, range 0~1
 ```
 * Return:
 ```
