@@ -1,4 +1,4 @@
-_Wiki last update @ Feb 06 2023_
+_Wiki last update @ Mar 29 2023_
 # Overview
 This library is divided into following sections:
 1. [Number system, Hex & RGB colour conversion](https://github.com/YuLun-bili/Teardown-Modding-Common-Library/wiki/Number-system,-Hex-&-RGB-colour-conversion)
