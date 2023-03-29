@@ -352,6 +352,26 @@ function draw()
 end
 ```
 
+## `UiDrawVertialSelectTab`
+**A vertically arranged select tab, check [`UiDrawSelectTab`](#uidrawselecttab) for more details**
+* Arguments:
+```
+list: [table] table containing title of tabs, indexed numerically from 1 to n, n is total number of tabs
+selectVal: [number] current selected tab index
+width: [number] width of entire selection tabs, each tab would be same as this width
+height: [number] height of entire selection tabs, each tab would be height/n
+font: [string](optional) path to title font, default: "bold.ttf"
+size: [number](optional) title text size, default: 15% tab height
+Hex0: [string](optional) hex colour code for none selected tab titles and tab outlines, default "ffffff"
+Hex1: [string](optional) hex colour code for mouse hovered tabs, default "bbffbb"
+Hex2: [string](optional) hex colour code for pressed tabs, default "909090"
+Hex3: [string](optional) hex colour code for selected tab title, default "85ff85"
+```
+* Return:
+```
+selectVal: [number] newly selected tab index, or current tab index
+```
+
 ## `UiHexDrawSlider`
 **Draw a slider with background. The slider is automatically aligned to left (or top for vertical) therefore no need to calculate how far you should move it**
 * Arguments:
@@ -383,4 +403,24 @@ if done then
   SetInt("savegame.mod.value", settingVal)
   -- value in savegame don't require constantly update while user is adjusting, so only update once finished
 end
+```
+
+## `UiFormatValueUnit`
+**Draw a formatted value with units as text (as shown below). Value and units are aligned to bottom**
+
+![image](https://user-images.githubusercontent.com/70589524/228605964-a872e9ec-223c-4cbe-9bf5-210747725f42.png)
+* Arguments:
+```
+value: [number] value to be displayed
+unit: [string] unit of this value, if value have no unit, use "" (smpty string) instead
+fontValue: [string](optional) font for value, default "regular.ttf"
+fontUnit: [string](optional) font for unit, default "regular.ttf"
+sizeValue: [number](optional) font size of value, default 30
+sizeUnit: [number](optional) font size of unit, default 18
+format: [string](optioanl) expected format of value, one specifier ONLY, default "%d" (decimal integer), check Lua Reference Manual* for more details
+```
+*: [Lua 5.1 Reference Manual: `string.format`](http://www.lua.org/manual/5.1/manual.html#pdf-string.format)
+* Return:
+```
+none
 ```
